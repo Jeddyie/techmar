@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JDTech Solutions – Africa's premier online technology store. Shop laptops, phones, accessories and more.">
+  <title>JDTech Solutions | Africa's Tech Destination</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Accessibility: Skip to main content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="navbar__logo" aria-label="JDTech Solutions Home">JDTech <span>Solutions</span></a>
+
+    <ul class="navbar__links" id="nav-menu" role="list">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="pages/shop.html">Shop</a></li>
+      <li><a href="pages/product.html">Products</a></li>
+      <li><a href="pages/about.html">About Us</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+      <li><a href="pages/cart.html">Cart</a></li>
+    </ul>
+
+    <div class="navbar__search" role="search" aria-label="Site search">
+      <button aria-label="Search"><i class="fas fa-search"></i></button>
+      <input type="search" placeholder="Search products…" aria-label="Search products">
+    </div>
+
+    <div class="navbar__icons">
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark and light mode" aria-pressed="false">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+      </button>
+      <a href="pages/cart.html" aria-label="Shopping cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge" id="cart-badge" aria-label="items in cart" style="display:none">0</span>
+      </a>
+      <a href="#" aria-label="User account"><i class="fas fa-user"></i></a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <main id="main-content">
+    <section class="hero" aria-label="Hero banner">
+      <!-- Background video – autoplay, muted, loop (accessibility: no audio) -->
+      <video class="hero__video-bg" autoplay muted loop playsinline
+             aria-hidden="true"
+             poster="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=80">
+        <source src="https://www.pexels.com/download/video/7568747/" type="video/mp4">
+      </video>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <div class="hero__tag"><i class="fas fa-bolt"></i> New Arrivals 2026</div>
+        <h1 class="hero__title">
+          Shop <br>Amazing <em>Tech Deals!</em>
+        </h1>
+        <p class="hero__subtitle">
+          From cutting-edge laptops to the latest smartphones — JDTech Solutions delivers
+          premium technology to your doorstep across Africa.
+        </p>
+        <div class="hero__buttons">
+          <a href="pages/shop.html" class="btn btn--primary"><i class="fas fa-shopping-bag"></i> Shop Now</a>
+          <a href="pages/about.html" class="btn btn--outline">Learn More</a>
+          <button type="button" id="tts-btn" class="btn btn--outline" aria-label="Read the page content aloud">Read Aloud</button>
+        </div>
+      </div>
+
+      <div class="hero__stats" aria-label="Key statistics">
+        <div class="stat">
+          <span class="stat__number">80+</span>
+          <span class="stat__label">Products</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number">3K+</span>
+          <span class="stat__label">Customers</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number">24hr</span>
+          <span class="stat__label">Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOCIAL STRIP ===== -->
+    <div class="social-strip" role="complementary" aria-label="Social media links">
+      <span class="social-strip__label">Follow us:</span>
+      <a href="#" class="social-btn social-btn--fb" aria-label="JDTech Solutions on Facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+      <a href="#" class="social-btn social-btn--ig" aria-label="JDTech Solutions on Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="#" class="social-btn social-btn--wa" aria-label="JDTech Solutions on WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+    <!-- ===== ON-PAGE SEARCH ===== -->
+    <section class="section" aria-labelledby="search-heading">
+      <h2 id="search-heading" class="sr-only">Search this page</h2>
+      <div class="flex-center mb-4">
+        <div class="search-bar-inline" role="search" aria-label="Search page content">
+          <i class="fas fa-search" style="color:var(--clr-primary);font-size:.85rem;" aria-hidden="true"></i>
+          <input type="text" id="page-search-input" placeholder="Search this page…" aria-label="Search page content">
+          <button id="page-search-btn" aria-label="Find on page">Find</button>
+        </div>
+      </div>
+
+      <!-- ===== CATEGORIES ===== -->
+      <div id="search-scope">
+        <div class="section__header">
+          <span class="section__eyebrow">Browse by category</span>
+          <h2 class="section__title">Shop by <span>Department</span></h2>
+          <p class="section__sub">Find exactly what you're looking for across our product range.</p>
+        </div>
+
+        <div class="category-grid" role="list" aria-label="Product categories">
+          <a href="pages/shop.html?cat=laptops" class="category-card" role="listitem">
+            <span class="category-card__icon" aria-hidden="true">💻</span>
+            <div class="category-card__name">Laptops</div>
+            <div class="category-card__count">340 items</div>
+          </a>
+          <a href="pages/shop.html?cat=phones" class="category-card" role="listitem">
+            <span class="category-card__icon" aria-hidden="true">📱</span>
+            <div class="category-card__name">Smartphones</div>
+            <div class="category-card__count">520 items</div>
+          </a>
+          <a href="pages/shop.html?cat=audio" class="category-card" role="listitem">
+            <span class="category-card__icon" aria-hidden="true">🎧</span>
+            <div class="category-card__name">Audio</div>
+            <div class="category-card__count">180 items</div>
+          </a>
+          <a href="pages/shop.html?cat=gaming" class="category-card" role="listitem">
+            <span class="category-card__icon" aria-hidden="true">🎮</span>
+            <div class="category-card__name">Gaming</div>
+            <div class="category-card__count">290 items</div>
+          </a>
+          <a href="pages/shop.html?cat=tablets" class="category-card" role="listitem">
+            <span class="category-card__icon" aria-hidden="true">📟</span>
+            <div class="category-card__name">Tablets</div>
+            <div class="category-card__count">110 items</div>
+          </a>
+          <a href="pages/shop.html?cat=accessories" class="category-card" role="listitem">
+            <span class="category-card__icon" aria-hidden="true">🔌</span>
+            <div class="category-card__name">Accessories</div>
+            <div class="category-card__count">780 items</div>
+          </a>
+        </div>
+
+        <!-- ===== FEATURED PRODUCTS ===== -->
+        <hr class="divider">
+        <div class="section__header">
+          <span class="section__eyebrow">Hand-picked for you</span>
+          <h2 class="section__title">Featured <span>Products</span></h2>
+        </div>
+
+        <div class="product-grid" role="list" aria-label="Featured products">
+          <!-- Card 1 -->
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80"
+                   alt="ProBook 15 Laptop — Silver, open on a desk">
+              <span class="product-card__badge">Hot</span>
+              <button class="product-card__wishlist" aria-label="Add ProBook 15 to wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Laptops</div>
+              <h3 class="product-card__name">ProBook 15 Ultra</h3>
+              <div class="product-card__stars" aria-label="4.5 out of 5 stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                <span>(124)</span>
+              </div>
+              <div class="product-card__price-row">
+                <div>
+                  <div class="product-card__price">GH₵ 4,299</div>
+                  <div class="product-card__price-old">GH₵ 5,100</div>
+                </div>
+                <button class="product-card__add" aria-label="Add ProBook 15 Ultra to cart"
+                  onclick="addToCart('p1','ProBook 15 Ultra','4299','https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200')">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img src="https://images.unsplash.com/photo-1600087626014-e652e18bbff2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fFBIT05FJTIwQU5EUk9JRHxlbnwwfHwwfHx8MA%3D%3D"
+                   alt="Galaxy X20 Pro Smartphone — black front view">
+              <span class="product-card__badge product-card__badge--new">New</span>
+              <button class="product-card__wishlist" aria-label="Add Galaxy X20 Pro to wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Smartphones</div>
+              <h3 class="product-card__name">Galaxy X20 Pro</h3>
+              <div class="product-card__stars" aria-label="5 out of 5 stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span>(88)</span>
+              </div>
+              <div class="product-card__price-row">
+                <div>
+                  <div class="product-card__price">GH₵ 2,850</div>
+                  <div class="product-card__price-old">GH₵ 3,200</div>
+                </div>
+                <button class="product-card__add" aria-label="Add Galaxy X20 Pro to cart"
+                  onclick="addToCart('p2','Galaxy X20 Pro','2850','https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200')">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80"
+                   alt="SoundWave Pro wireless headphones — white over-ear">
+              <button class="product-card__wishlist" aria-label="Add SoundWave Pro to wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Audio</div>
+              <h3 class="product-card__name">SoundWave Pro</h3>
+              <div class="product-card__stars" aria-label="4 out of 5 stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="far fa-star"></i>
+                <span>(57)</span>
+              </div>
+              <div class="product-card__price-row">
+                <div>
+                  <div class="product-card__price">GH₵ 680</div>
+                  <div class="product-card__price-old">GH₵ 900</div>
+                </div>
+                <button class="product-card__add" aria-label="Add SoundWave Pro to cart"
+                  onclick="addToCart('p3','SoundWave Pro','680','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200')">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img src="https://images.unsplash.com/photo-1577741314755-048d8525d31e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGdhbWVwYWR8ZW58MHx8MHx8fDA%3D"
+                   alt="GamePad Elite gaming controller — black with RGB lights">
+              <span class="product-card__badge">Sale</span>
+              <button class="product-card__wishlist" aria-label="Add GamePad Elite to wishlist"><i class="fas fa-heart"></i></button>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Gaming</div>
+              <h3 class="product-card__name">GamePad Elite RGB</h3>
+              <div class="product-card__stars" aria-label="4.5 out of 5 stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                <span>(210)</span>
+              </div>
+              <div class="product-card__price-row">
+                <div>
+                  <div class="product-card__price">GH₵ 380</div>
+                  <div class="product-card__price-old">GH₵ 520</div>
+                </div>
+                <button class="product-card__add" aria-label="Add GamePad Elite RGB to cart"
+                  onclick="addToCart('p4','GamePad Elite RGB','380','https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200')">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ===== PROMO BANNER ===== -->
+        <hr class="divider">
+        <div class="promo-banner" role="banner" aria-label="Promotional offer">
+          <div class="promo-banner__text">
+            <div class="promo-banner__eyebrow">Limited time offer</div>
+            <h2 class="promo-banner__title">Up to 40% off<br>Premium Laptops</h2>
+            <p class="promo-banner__sub">Use code <strong>TECH40</strong> at checkout. Ends Sunday.</p>
+          </div>
+          <a href="pages/shop.html" class="btn btn--white">Claim Deal <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- ===== SOCIAL NEWSFEED ===== -->
+        <hr class="divider">
+        <div class="section__header">
+          <span class="section__eyebrow">Community</span>
+          <h2 class="section__title">Social <span>Newsfeed</span></h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;">
+          <div class="social-feed" role="feed" aria-label="Instagram newsfeed">
+            <div class="social-feed__header"><i class="fab fa-instagram" style="color:#E1306C"></i> @JDTech Solutions_GH</div>
+            <div class="social-feed__post">
+              <div class="post-author">
+                <div class="post-avatar" aria-hidden="true">TM</div>
+                <div>
+                  <div class="post-name">JDTech Solutions Ghana</div>
+                  <div class="post-time">2 hours ago</div>
+                </div>
+              </div>
+              <p class="post-text">🔥 New drop! The ProBook 15 Ultra just landed. Fastest laptop we've ever stocked. Get yours before it sells out! #JDTech Solutions #Laptops #Ghana</p>
+              <div class="post-likes"><i class="fas fa-heart"></i> 342 likes</div>
+            </div>
+            <div class="social-feed__post">
+              <div class="post-author">
+                <div class="post-avatar" aria-hidden="true">TM</div>
+                <div>
+                  <div class="post-name">JDTech Solutions Ghana</div>
+                  <div class="post-time">Yesterday</div>
+                </div>
+              </div>
+              <p class="post-text">📦 Orders placed before 2PM ship same day. Next-day delivery available in Accra, Kumasi and Takoradi!</p>
+              <div class="post-likes"><i class="fas fa-heart"></i> 187 likes</div>
+            </div>
+          </div>
+
+          <div class="social-feed" role="feed" aria-label="Facebook newsfeed">
+            <div class="social-feed__header"><i class="fab fa-facebook-f" style="color:#1877F2"></i> JDTech Solutions Official</div>
+            <div class="social-feed__post">
+              <div class="post-author">
+                <div class="post-avatar" aria-hidden="true">TM</div>
+                <div>
+                  <div class="post-name">JDTech Solutions Official</div>
+                  <div class="post-time">3 hours ago</div>
+                </div>
+              </div>
+              <p class="post-text">Customer Spotlight 🌟 Kwame just received his Galaxy X20 Pro in Accra — "Delivery was in less than 24 hours. Incredible!" Thank you for the review!</p>
+              <div class="post-likes"><i class="fas fa-thumbs-up"></i> 521 likes · 43 comments</div>
+            </div>
+            <div class="social-feed__post">
+              <div class="post-author">
+                <div class="post-avatar" aria-hidden="true">TM</div>
+                <div>
+                  <div class="post-name">JDTech Solutions Official</div>
+                  <div class="post-time">2 days ago</div>
+                </div>
+              </div>
+              <p class="post-text">Flash Sale this Saturday! Up to 40% off on selected laptops and accessories. Set your reminders 🔔</p>
+              <div class="post-likes"><i class="fas fa-thumbs-up"></i> 893 likes · 112 comments</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== MULTIMEDIA: Audio sample ===== -->
+        <hr class="divider">
+        <div class="text-center">
+          <span class="section__eyebrow">Product Demo</span>
+          <h2 class="section__title mt-2">Hear the <span>Difference</span></h2>
+          <p class="section__sub mt-1">Listen to a sample recording made with our SoundWave Pro microphone.</p>
+          <div style="margin-top:2rem;display:flex;justify-content:center;">
+            <audio controls aria-label="SoundWave Pro microphone audio demo"
+                   style="border-radius:12px;max-width:400px;width:100%;accent-color:var(--clr-primary);">
+              <source src="Recording Test.wav" type="audio/ogg">
+              <source src="Recording Test.wav" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+        </div>
+      </div><!-- end #search-scope -->
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__grid">
+      <div>
+        <div class="navbar__logo" style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;">JDTech <span style="color:var(--clr-primary)">Solutions</span></div>
+        <p class="footer__brand-desc">Africa's premier online technology marketplace. Quality products, fast delivery, and unbeatable prices across Ghana and beyond.</p>
+        <div class="footer__social" aria-label="JDTech Solutions social media">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Shop</div>
+        <ul class="footer__links">
+          <li><a href="pages/shop.html">All Products</a></li>
+          <li><a href="pages/shop.html?cat=laptops">Laptops</a></li>
+          <li><a href="pages/shop.html?cat=phones">Smartphones</a></li>
+          <li><a href="pages/shop.html?cat=gaming">Gaming</a></li>
+          <li><a href="pages/shop.html?cat=audio">Audio</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Help</div>
+        <ul class="footer__links">
+          <li><a href="pages/contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Company</div>
+        <ul class="footer__links">
+          <li><a href="pages/about.html">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 JDTech Solutions. All rights reserved.</span>
+      <div class="secure-badges" aria-label="Security certifications">
+        <span class="secure-badge secure-badge--ssl">🔒 SSL Secured</span>
+        <span class="secure-badge secure-badge--pci">✓ PCI DSS Compliant</span>
+        <span class="secure-badge">Visa</span>
+        <span class="secure-badge">Mastercard</span>
+        <span class="secure-badge">MTN MoMo</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+  <script>initPageSearch('page-search-input','page-search-btn','#search-scope');</script>
+</body>
+</html>

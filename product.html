@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ProBook 15 Ultra – High-performance laptop with Intel Core i9, 32GB RAM and 1TB SSD. Shop at JDTech Solutions.">
+  <title>ProBook 15 Ultra | JDTech Solutions</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .tab-bar { display:flex; gap:0; border-bottom:1px solid rgba(255,255,255,.1); margin-bottom:2rem; flex-wrap:wrap; }
+    .tab-btn { padding:.85rem 1.5rem; font-family:var(--font-display); font-weight:700; font-size:.9rem; color:rgba(255,255,255,.45); border-bottom:3px solid transparent; transition:all var(--transition); cursor:pointer; background:none; }
+    .tab-btn.active,.tab-btn:hover { color:var(--clr-white); border-bottom-color:var(--clr-primary); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; animation:fadeIn .3s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+    .review-card { background:var(--clr-mid); border:1px solid rgba(255,255,255,.07); border-radius:var(--radius-md); padding:1.5rem; margin-bottom:1rem; }
+    .review-card__header { display:flex; align-items:center; justify-content:space-between; margin-bottom:.75rem; flex-wrap:wrap; gap:.5rem; }
+    .review-card__author { font-weight:700; color:var(--clr-white); }
+    .review-card__date { font-size:.78rem; color:rgba(255,255,255,.3); }
+    .review-card__text { font-size:.9rem; color:rgba(255,255,255,.65); line-height:1.7; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.25rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="../index.html" class="navbar__logo">JDTech <span>Solutions</span></a>
+    <ul class="navbar__links" id="nav-menu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="product.html" aria-current="page">Products</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="navbar__search" role="search" aria-label="Site search">
+      <button aria-label="Search"><i class="fas fa-search"></i></button>
+      <input type="search" placeholder="Search products…" aria-label="Search products">
+    </div>
+    <div class="navbar__icons">
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark and light mode" aria-pressed="false">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+      </button>
+      <a href="cart.html" aria-label="Shopping cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge" id="cart-badge" aria-label="items in cart" style="display:none">0</span>
+      </a>
+      <a href="#" aria-label="User account"><i class="fas fa-user"></i></a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main id="main-content" class="page-content">
+    <section class="section" aria-labelledby="product-name">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <a href="shop.html">Shop</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <a href="shop.html?cat=laptops">Laptops</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">ProBook 15 Ultra</span>
+      </nav>
+
+      <div id="search-scope">
+        <!-- Product Detail -->
+        <div class="product-detail-grid">
+          <!-- Images -->
+          <div class="product-images">
+            <div class="product-images__main">
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80"
+                   alt="ProBook 15 Ultra laptop open, showing keyboard and screen" id="main-img">
+            </div>
+            <div class="thumbs" role="list" aria-label="Product thumbnails">
+              <div class="thumb active" role="listitem" tabindex="0" aria-label="View front image"
+                   onclick="switchImg(this,'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200&q=80" alt="ProBook 15 front view">
+              </div>
+              <div class="thumb" role="listitem" tabindex="0" aria-label="View side image"
+                   onclick="switchImg(this,'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200&q=80" alt="Laptop side view">
+              </div>
+              <div class="thumb" role="listitem" tabindex="0" aria-label="View keyboard close-up"
+                   onclick="switchImg(this,'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=200&q=80" alt="Laptop keyboard close-up">
+              </div>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="product-info">
+            <div class="product-card__category">Laptops · HP</div>
+            <h1 class="product-info__name" id="product-name">ProBook 15 Ultra</h1>
+            <div class="product-card__stars" aria-label="4.5 out of 5 stars, 124 reviews">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+              <span style="color:rgba(255,255,255,.5);font-size:.85rem;margin-left:.3rem">4.5 (124 reviews)</span>
+            </div>
+            <div class="product-info__price" aria-label="Price: GH₵ 4,299">
+              GH₵ 4,299 <span class="product-info__price-old" aria-label="Was GH₵ 5,100">GH₵ 5,100</span>
+            </div>
+
+            <p style="color:rgba(255,255,255,.6);font-size:.95rem;line-height:1.75;margin-bottom:1.5rem;">
+              The ProBook 15 Ultra is engineered for professionals who demand power on the move. 
+              With a blazing Intel Core i9 processor and a stunning 4K OLED display, 
+              it handles everything from video editing to complex data analysis with ease.
+            </p>
+
+            <!-- Colour picker -->
+            <div style="margin-bottom:1.25rem;">
+              <div style="font-size:.82rem;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:.6rem;" id="color-label">Colour: <strong style="color:var(--clr-white)">Space Grey</strong></div>
+              <div class="color-picker" role="radiogroup" aria-labelledby="color-label">
+                <div class="color-dot active" style="background:#708090;" role="radio" aria-label="Space Grey" aria-checked="true" tabindex="0"></div>
+                <div class="color-dot" style="background:#F5F5F0;" role="radio" aria-label="Silver" aria-checked="false" tabindex="0"></div>
+                <div class="color-dot" style="background:#2C3E50;" role="radio" aria-label="Midnight Blue" aria-checked="false" tabindex="0"></div>
+              </div>
+            </div>
+
+            <!-- Specs quick list -->
+            <ul class="spec-list" aria-label="Key specifications">
+              <li><span>Processor</span><span>Intel Core i9-13900H</span></li>
+              <li><span>RAM</span><span>32GB DDR5</span></li>
+              <li><span>Storage</span><span>1TB NVMe SSD</span></li>
+              <li><span>Display</span><span>15.6" 4K OLED 120Hz</span></li>
+              <li><span>Battery</span><span>Up to 14 hours</span></li>
+              <li><span>Weight</span><span>1.8 kg</span></li>
+            </ul>
+
+            <!-- Qty + CTA -->
+            <div class="add-to-cart-row" style="align-items:center;">
+              <div class="qty-control" aria-label="Quantity selector">
+                <button class="qty-btn" data-dir="-" aria-label="Decrease quantity">−</button>
+                <span class="qty-val" aria-live="polite">1</span>
+                <button class="qty-btn" data-dir="+" aria-label="Increase quantity">+</button>
+              </div>
+              <button class="btn btn--primary"
+                onclick="addToCart('p1','ProBook 15 Ultra','4299','https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200')">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
+              <button class="btn btn--outline"><i class="fas fa-heart"></i></button>
+            </div>
+
+            <!-- Delivery info -->
+            <div style="margin-top:1.75rem;display:flex;gap:1.5rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:rgba(255,255,255,.55);">
+                <i class="fas fa-truck" style="color:var(--clr-accent)"></i> Free delivery over GH₵ 500
+              </div>
+              <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:rgba(255,255,255,.55);">
+                <i class="fas fa-undo" style="color:var(--clr-accent)"></i> 30-day returns
+              </div>
+              <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:rgba(255,255,255,.55);">
+                <i class="fas fa-shield-alt" style="color:var(--clr-accent)"></i> 2-year warranty
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <hr class="divider">
+        <div role="tablist" aria-label="Product information tabs" class="tab-bar">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-desc" id="tb-desc" onclick="switchTab(this,'tab-desc')">Description</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-specs" id="tb-specs" onclick="switchTab(this,'tab-specs')">Full Specs</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-reviews" id="tb-reviews" onclick="switchTab(this,'tab-reviews')">Reviews (124)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-video" id="tb-video" onclick="switchTab(this,'tab-video')">Video Demo</button>
+        </div>
+
+        <div id="tab-desc" class="tab-content active" role="tabpanel" aria-labelledby="tb-desc">
+          <h2 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--clr-white)">About the ProBook 15 Ultra</h2>
+          <p style="color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:1rem;">The ProBook 15 Ultra represents the pinnacle of portable computing. Built for creative professionals, software engineers, and data scientists, it combines raw processing power with exceptional battery life and a gorgeous display.</p>
+          <p style="color:rgba(255,255,255,.65);line-height:1.8;">Its 15.6" 4K OLED screen delivers cinema-quality visuals with deep blacks and vibrant colours — ideal for video editing, graphic design, and content creation. The backlit keyboard with per-key RGB illumination ensures comfort even during late-night sessions.</p>
+        </div>
+
+        <div id="tab-specs" class="tab-content" role="tabpanel" aria-labelledby="tb-specs">
+          <h2 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem;color:var(--clr-white)">Full Specifications</h2>
+          <ul class="spec-list" aria-label="Full specifications">
+            <li><span>Processor</span><span>Intel Core i9-13900H (24 cores, up to 5.4GHz)</span></li>
+            <li><span>RAM</span><span>32GB DDR5-4800 (upgradeable to 64GB)</span></li>
+            <li><span>Storage</span><span>1TB PCIe 4.0 NVMe SSD</span></li>
+            <li><span>Display</span><span>15.6" 4K (3840×2160) OLED, 120Hz, 400nit, DCI-P3 100%</span></li>
+            <li><span>Graphics</span><span>NVIDIA GeForce RTX 4070 8GB + Intel Iris Xe</span></li>
+            <li><span>Battery</span><span>86Wh, up to 14 hours (MobileMark 2018)</span></li>
+            <li><span>Ports</span><span>2× Thunderbolt 4, 2× USB-A 3.2, HDMI 2.1, SD card, 3.5mm audio</span></li>
+            <li><span>Connectivity</span><span>Wi-Fi 6E (802.11ax), Bluetooth 5.3</span></li>
+            <li><span>OS</span><span>Windows 11 Pro</span></li>
+            <li><span>Dimensions</span><span>356 × 232 × 17.8 mm</span></li>
+            <li><span>Weight</span><span>1.8 kg</span></li>
+          </ul>
+        </div>
+
+        <div id="tab-reviews" class="tab-content" role="tabpanel" aria-labelledby="tb-reviews">
+          <h2 style="font-family:var(--font-display);font-weight:700;margin-bottom:1.5rem;color:var(--clr-white)">Customer Reviews</h2>
+          <div class="review-card">
+            <div class="review-card__header">
+              <div>
+                <div class="review-card__author">Kwame A. — Accra</div>
+                <div style="color:var(--clr-gold);font-size:.85rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              </div>
+              <div class="review-card__date">March 2025</div>
+            </div>
+            <p class="review-card__text">Incredibly fast machine. Arrived in Accra within 24 hours of ordering. The 4K OLED screen is stunning — I've completely replaced my desktop workstation with this laptop.</p>
+          </div>
+          <div class="review-card">
+            <div class="review-card__header">
+              <div>
+                <div class="review-card__author">Abena M. — Kumasi</div>
+                <div style="color:var(--clr-gold);font-size:.85rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+              </div>
+              <div class="review-card__date">February 2026</div>
+            </div>
+            <p class="review-card__text">Great laptop overall. Battery life is impressive for the specs. Knocked off one star because the power adaptor feels a bit bulky. But the laptop itself? Absolutely worth every pesewa.</p>
+          </div>
+        </div>
+
+        <div id="tab-video" class="tab-content" role="tabpanel" aria-labelledby="tb-video">
+          <h2 style="font-family:var(--font-display);font-weight:700;margin-bottom:1.5rem;color:var(--clr-white)">Product Demo Video</h2>
+          <div style="border-radius:var(--radius-lg);overflow:hidden;max-width:700px;">
+            <video controls width="100%" aria-label="ProBook 15 Ultra product demonstration video"
+                   poster="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700&q=80"
+                   style="display:block;border-radius:var(--radius-lg);">
+              <source src="https://www.pexels.com/download/video/7568747/" type="video/mp4">
+              Your browser does not support the video element.
+            </video>
+          </div>
+          <p style="margin-top:1rem;color:rgba(255,255,255,.45);font-size:.85rem;">
+            This video demonstrates the ProBook 15 Ultra's setup, display quality, and performance benchmarks.
+          </p>
+        </div>
+
+        <!-- Related Products -->
+        <hr class="divider">
+        <div class="section__header" style="text-align:left;">
+          <span class="section__eyebrow">You may also like</span>
+          <h2 class="section__title">Related <span>Products</span></h2>
+        </div>
+        <div class="related-grid" role="list" aria-label="Related products">
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80" alt="AirBook 14 Pro">
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Laptops</div>
+              <h3 class="product-card__name">AirBook 14 Pro</h3>
+              <div class="product-card__price-row">
+                <div class="product-card__price">GH₵ 7,800</div>
+                <button class="product-card__add" aria-label="Add AirBook 14 Pro to cart" onclick="addToCart('p5','AirBook 14 Pro','7800','')"><i class="fas fa-plus"></i></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&q=80" alt="UltraSlim 13 laptop">
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Laptops</div>
+              <h3 class="product-card__name">UltraSlim 13</h3>
+              <div class="product-card__price-row">
+                <div class="product-card__price">GH₵ 3,100</div>
+                <button class="product-card__add" aria-label="Add UltraSlim 13 to cart" onclick="addToCart('p9','UltraSlim 13','3100','')"><i class="fas fa-plus"></i></button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img src="https://media.istockphoto.com/id/1286099942/photo/close-up-of-hand-touching-smartwatch-with-health-app-on-the-screen-gadget-for-fitness-active.webp?a=1&b=1&s=612x612&w=0&k=20&c=3hQz5H3ZEeL6HnntJIj8m1w6W9z4xDUlY7Z2dMQtlgM=" alt="SmartWatch accessory">
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Accessories</div>
+              <h3 class="product-card__name">SmartWatch Series 3</h3>
+              <div class="product-card__price-row">
+                <div class="product-card__price">GH₵ 920</div>
+                <button class="product-card__add" aria-label="Add SmartWatch to cart" onclick="addToCart('p7','SmartWatch Series 3','920','')"><i class="fas fa-plus"></i></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__bottom" style="max-width:100%;border-top:none;padding-top:0;">
+      <span>© 2026 JDTech Solutions. All rights reserved.</span>
+      <div class="secure-badges">
+        <span class="secure-badge secure-badge--ssl">🔒 SSL Secured</span>
+        <span class="secure-badge secure-badge--pci">✓ PCI DSS Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(btn, id) {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+      document.getElementById(id).classList.add('active');
+    }
+    function switchImg(el, src) {
+      document.getElementById('main-img').src = src;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+    document.querySelectorAll('.thumb').forEach(t => {
+      t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') t.click(); });
+    });
+  </script>
+</body>
+</html>

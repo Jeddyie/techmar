@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse JDTech Solutions's full range of technology products — laptops, phones, audio, gaming and more.">
+  <title>Shop | JDTech Solutions</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .shop-layout { display:grid; grid-template-columns:240px 1fr; gap:2.5rem; align-items:start; }
+    @media(max-width:860px){ .shop-layout{ grid-template-columns:1fr; } .sidebar{ display:none; } }
+    .sidebar { background:var(--clr-mid); border:1px solid rgba(255,255,255,.07); border-radius:var(--radius-lg); padding:1.75rem; position:sticky; top:calc(var(--nav-height) + 1.5rem); }
+    .filter-title { font-family:var(--font-display); font-weight:700; font-size:.82rem; letter-spacing:.07em; text-transform:uppercase; color:rgba(255,255,255,.35); margin-bottom:1rem; margin-top:1.5rem; }
+    .filter-title:first-child { margin-top:0; }
+    .filter-option { display:flex; align-items:center; gap:.65rem; padding:.45rem 0; cursor:pointer; }
+    .filter-option input[type="checkbox"] { accent-color:var(--clr-primary); width:16px; height:16px; cursor:pointer; }
+    .filter-option label { font-size:.9rem; color:rgba(255,255,255,.65); cursor:pointer; transition:color var(--transition); }
+    .filter-option:hover label { color:var(--clr-white); }
+    .price-range { width:100%; accent-color:var(--clr-primary); margin:.5rem 0; }
+    .price-label { display:flex; justify-content:space-between; font-size:.8rem; color:rgba(255,255,255,.4); }
+    .sort-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.75rem; flex-wrap:wrap; gap:1rem; }
+    .sort-bar select { background:var(--clr-mid); border:1px solid rgba(255,255,255,.1); color:var(--clr-white); padding:.55rem 1rem; border-radius:var(--radius-sm); font-family:var(--font-body); font-size:.88rem; outline:none; cursor:pointer; }
+    .result-count { font-size:.9rem; color:rgba(255,255,255,.45); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="../index.html" class="navbar__logo">JDTech <span>Solutions</span></a>
+    <ul class="navbar__links" id="nav-menu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="shop.html" aria-current="page">Shop</a></li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="navbar__search" role="search" aria-label="Site search">
+      <button aria-label="Search"><i class="fas fa-search"></i></button>
+      <input type="search" placeholder="Search products…" aria-label="Search products">
+    </div>
+    <div class="navbar__icons">
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark and light mode" aria-pressed="false">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+      </button>
+      <a href="cart.html" aria-label="Shopping cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge" id="cart-badge" aria-label="items in cart" style="display:none">0</span>
+      </a>
+      <a href="#" aria-label="User account"><i class="fas fa-user"></i></a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main id="main-content" class="page-content">
+    <div class="page-hero">
+      <div class="breadcrumb" style="justify-content:center;">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Shop</span>
+      </div>
+      <h1 class="page-hero__title">Our Tech Store</h1>
+      <p class="page-hero__sub">Explore over 50,000 technology products at unbeatable prices</p>
+    </div>
+
+    <section class="section" aria-labelledby="shop-heading">
+      <h2 id="shop-heading" class="sr-only">Product Listings</h2>
+
+      <!-- On-page search -->
+      <div class="flex-center mb-4">
+        <div class="search-bar-inline" role="search" aria-label="Search shop products">
+          <i class="fas fa-search" style="color:var(--clr-primary);font-size:.85rem;" aria-hidden="true"></i>
+          <input type="text" id="shop-search-input" placeholder="Search products on this page…" aria-label="Search products on this page">
+          <button id="shop-search-btn" aria-label="Find products">Find</button>
+        </div>
+      </div>
+
+      <div id="search-scope">
+        <div class="sort-bar">
+          <div class="result-count" aria-live="polite">Showing <strong>24</strong> of 340 results</div>
+          <select aria-label="Sort products">
+            <option>Sort: Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest First</option>
+            <option>Best Rated</option>
+          </select>
+        </div>
+
+        <div class="shop-layout">
+          <!-- SIDEBAR FILTERS -->
+          <aside class="sidebar" aria-label="Product filters">
+            <div class="filter-title">Category</div>
+            <div class="filter-option"><input type="checkbox" id="f-laptops" checked><label for="f-laptops">Laptops (340)</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-phones"><label for="f-phones">Smartphones (520)</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-audio"><label for="f-audio">Audio (180)</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-gaming"><label for="f-gaming">Gaming (290)</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-tablets"><label for="f-tablets">Tablets (110)</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-accessories"><label for="f-accessories">Accessories (780)</label></div>
+
+            <div class="filter-title">Price Range</div>
+            <input type="range" class="price-range" min="0" max="10000" value="5000" aria-label="Maximum price">
+            <div class="price-label"><span>GH₵ 0</span><span>GH₵ 5,000</span></div>
+
+            <div class="filter-title">Brand</div>
+            <div class="filter-option"><input type="checkbox" id="f-samsung" checked><label for="f-samsung">Samsung</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-hp"><label for="f-hp">HP</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-dell"><label for="f-dell">Dell</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-apple"><label for="f-apple">Apple</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-tecno"><label for="f-tecno">Tecno</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-infinix"><label for="f-infinix">Infinix</label></div>
+
+            <div class="filter-title">Rating</div>
+            <div class="filter-option"><input type="checkbox" id="f-5s"><label for="f-5s">⭐⭐⭐⭐⭐ (5)</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-4s"><label for="f-4s">⭐⭐⭐⭐ &amp; up</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-3s"><label for="f-3s">⭐⭐⭐ &amp; up</label></div>
+          </aside>
+
+          <!-- PRODUCT GRID -->
+          <div>
+            <div class="product-grid" role="list" aria-label="Product listings">
+              <!-- 8 product cards -->
+              <article class="product-card" role="listitem">
+                <div class="product-card__image-wrap">
+                  <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80" alt="ProBook 15 Ultra laptop open on white background">
+                  <span class="product-card__badge">Hot</span>
+                  <button class="product-card__wishlist" aria-label="Add ProBook 15 Ultra to wishlist"><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card__body">
+                  <div class="product-card__category">Laptops</div>
+                  <h3 class="product-card__name"><a href="product.html" style="color:inherit">ProBook 15 Ultra</a></h3>
+                  <div class="product-card__stars" aria-label="4.5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(124)</span></div>
+                  <div class="product-card__price-row">
+                    <div><div class="product-card__price">GH₵ 4,299</div><div class="product-card__price-old">GH₵ 5,100</div></div>
+                    <button class="product-card__add" aria-label="Add to cart" onclick="addToCart('p1','ProBook 15 Ultra','4299','')"><i class="fas fa-plus"></i></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card" role="listitem">
+                <div class="product-card__image-wrap">
+                  <img src="https://plus.unsplash.com/premium_photo-1670274609267-202ec99f8620?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjl8fExBUFRPUHxlbnwwfHwwfHx8MA%3D%3D" alt="MacBook Air on wooden desk">
+                  <span class="product-card__badge product-card__badge--new">New</span>
+                  <button class="product-card__wishlist" aria-label="Add to wishlist"><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card__body">
+                  <div class="product-card__category">Laptops</div>
+                  <h3 class="product-card__name">AirBook 14 Pro</h3>
+                  <div class="product-card__stars" aria-label="5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(203)</span></div>
+                  <div class="product-card__price-row">
+                    <div><div class="product-card__price">GH₵ 7,800</div><div class="product-card__price-old">GH₵ 8,500</div></div>
+                    <button class="product-card__add" aria-label="Add to cart" onclick="addToCart('p5','AirBook 14 Pro','7800','')"><i class="fas fa-plus"></i></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card" role="listitem">
+                <div class="product-card__image-wrap">
+                  <img src="https://images.unsplash.com/photo-1600087626014-e652e18bbff2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fFBIT05FJTIwQU5EUk9JRHxlbnwwfHwwfHx8MA%3D%3D" alt="Galaxy X20 Pro smartphone">
+                  <button class="product-card__wishlist" aria-label="Add to wishlist"><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card__body">
+                  <div class="product-card__category">Smartphones</div>
+                  <h3 class="product-card__name">Galaxy X20 Pro</h3>
+                  <div class="product-card__stars" aria-label="5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(88)</span></div>
+                  <div class="product-card__price-row">
+                    <div><div class="product-card__price">GH₵ 2,850</div><div class="product-card__price-old">GH₵ 3,200</div></div>
+                    <button class="product-card__add" aria-label="Add to cart" onclick="addToCart('p2','Galaxy X20 Pro','2850','')"><i class="fas fa-plus"></i></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card" role="listitem">
+                <div class="product-card__image-wrap">
+                  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" alt="SoundWave Pro wireless headphones">
+                  <span class="product-card__badge">Sale</span>
+                  <button class="product-card__wishlist" aria-label="Add to wishlist"><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card__body">
+                  <div class="product-card__category">Audio</div>
+                  <h3 class="product-card__name">SoundWave Pro</h3>
+                  <div class="product-card__stars" aria-label="4 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(57)</span></div>
+                  <div class="product-card__price-row">
+                    <div><div class="product-card__price">GH₵ 680</div><div class="product-card__price-old">GH₵ 900</div></div>
+                    <button class="product-card__add" aria-label="Add to cart" onclick="addToCart('p3','SoundWave Pro','680','')"><i class="fas fa-plus"></i></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card" role="listitem">
+                <div class="product-card__image-wrap">
+                  <img src="https://images.unsplash.com/photo-1577741314755-048d8525d31e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGdhbWVwYWR8ZW58MHx8MHx8fDA%3D" alt="GamePad Elite RGB controller">
+                  <button class="product-card__wishlist" aria-label="Add to wishlist"><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card__body">
+                  <div class="product-card__category">Gaming</div>
+                  <h3 class="product-card__name">GamePad Elite RGB</h3>
+                  <div class="product-card__stars" aria-label="4.5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(210)</span></div>
+                  <div class="product-card__price-row">
+                    <div><div class="product-card__price">GH₵ 380</div><div class="product-card__price-old">GH₵ 520</div></div>
+                    <button class="product-card__add" aria-label="Add to cart" onclick="addToCart('p4','GamePad Elite RGB','380','')"><i class="fas fa-plus"></i></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card" role="listitem">
+                <div class="product-card__image-wrap">
+                  <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHRhYmxldHxlbnwwfHwwfHx8MA%3D%3D" alt="Infinity Tab 10 tablet">
+                  <span class="product-card__badge product-card__badge--new">New</span>
+                  <button class="product-card__wishlist" aria-label="Add to wishlist"><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card__body">
+                  <div class="product-card__category">Tablets</div>
+                  <h3 class="product-card__name">Infinity Tab 10</h3>
+                  <div class="product-card__stars" aria-label="4 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(34)</span></div>
+                  <div class="product-card__price-row">
+                    <div><div class="product-card__price">GH₵ 1,450</div><div class="product-card__price-old">GH₵ 1,700</div></div>
+                    <button class="product-card__add" aria-label="Add to cart" onclick="addToCart('p6','Infinity Tab 10','1450','')"><i class="fas fa-plus"></i></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card" role="listitem">
+                <div class="product-card__image-wrap">
+                  <img src="https://media.istockphoto.com/id/1286099942/photo/close-up-of-hand-touching-smartwatch-with-health-app-on-the-screen-gadget-for-fitness-active.webp?a=1&b=1&s=612x612&w=0&k=20&c=3hQz5H3ZEeL6HnntJIj8m1w6W9z4xDUlY7Z2dMQtlgM=" alt="SmartWatch Series 3">
+                  <button class="product-card__wishlist" aria-label="Add to wishlist"><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card__body">
+                  <div class="product-card__category">Accessories</div>
+                  <h3 class="product-card__name">SmartWatch Series 3</h3>
+                  <div class="product-card__stars" aria-label="4.5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(76)</span></div>
+                  <div class="product-card__price-row">
+                    <div><div class="product-card__price">GH₵ 920</div><div class="product-card__price-old">GH₵ 1,200</div></div>
+                    <button class="product-card__add" aria-label="Add to cart" onclick="addToCart('p7','SmartWatch Series 3','920','')"><i class="fas fa-plus"></i></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card" role="listitem">
+                <div class="product-card__image-wrap">
+                  <img src="https://images.unsplash.com/photo-1731616103600-3fe7ccdc5a59?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y2hhckdFUnxlbnwwfHwwfHx8MA%3D%3D" alt="UltraCharge 65W fast charger">
+                  <span class="product-card__badge">Sale</span>
+                  <button class="product-card__wishlist" aria-label="Add to wishlist"><i class="fas fa-heart"></i></button>
+                </div>
+                <div class="product-card__body">
+                  <div class="product-card__category">Accessories</div>
+                  <h3 class="product-card__name">UltraCharge 65W</h3>
+                  <div class="product-card__stars" aria-label="5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(312)</span></div>
+                  <div class="product-card__price-row">
+                    <div><div class="product-card__price">GH₵ 145</div><div class="product-card__price-old">GH₵ 200</div></div>
+                    <button class="product-card__add" aria-label="Add to cart" onclick="addToCart('p8','UltraCharge 65W','145','')"><i class="fas fa-plus"></i></button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__bottom" style="max-width:100%;border-top:none;padding-top:0;">
+      <span>© 2026 JDTech Solutions. All rights reserved.</span>
+      <div class="secure-badges">
+        <span class="secure-badge secure-badge--ssl">🔒 SSL Secured</span>
+        <span class="secure-badge secure-badge--pci">✓ PCI DSS Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="../js/main.js"></script>
+  <script>initPageSearch('shop-search-input','shop-search-btn','#search-scope');</script>
+</body>
+</html>
